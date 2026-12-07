@@ -1,221 +1,544 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Louis Marquenet</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Louis Marquenet | OpSec Expert for Crypto Companies &amp; HNWI</title>
+  <meta name="description" content="Louis Marquenet, OSCP-certified former pentester and Head of Research &amp; Audits at Opsek. OpSec audits for crypto companies and high-net-worth individuals.">
+  <link rel="canonical" href="https://souilos.github.io/">
+  <link rel="alternate" hreflang="en" href="https://souilos.github.io/">
+  <link rel="alternate" hreflang="fr" href="https://souilos.github.io/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://souilos.github.io/">
 
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,
-    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
-      <text y='0.9em' font-size='90'>👤</text>
-    </svg>">
+  <meta name="theme-color" content="#0f1424">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
-  <style>
-    :root {
-      --bg: #0b0b0b;
-      --text: #eaeaea;
-      --accent: #00ff66;
-      --muted: #8a8a8a;
-    }
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Louis Marquenet">
+  <meta property="og:title" content="Louis Marquenet | OpSec expert for crypto companies and high-net-worth individuals">
+  <meta property="og:description" content="Former Web2 pentester, OSCP certified. Head of Research &amp; Audits at Opsek, running OpSec audits for Web3 organizations and HNWI.">
+  <meta property="og:url" content="https://souilos.github.io/">
+  <meta property="og:image" content="https://souilos.github.io/assets/img/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Louis Marquenet: OpSec for crypto companies and high-net-worth individuals">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="profile:first_name" content="Louis">
+  <meta property="profile:last_name" content="Marquenet">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@theSouilos">
+  <meta name="twitter:creator" content="@theSouilos">
+  <meta name="twitter:title" content="Louis Marquenet | OpSec expert for crypto companies and HNWI">
+  <meta name="twitter:description" content="Former Web2 pentester, OSCP certified. Head of Research &amp; Audits at Opsek, running OpSec audits for Web3 organizations and HNWI.">
+  <meta name="twitter:image" content="https://souilos.github.io/assets/img/og-en.png">
 
-    * { box-sizing: border-box; }
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=3">
+  <script src="/assets/js/site.js?v=3" defer></script>
 
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "DejaVu Sans Mono", "Liberation Mono", "Ubuntu Mono",
-                   Menlo, Monaco, Consolas, monospace;
-      line-height: 1.6;
-      padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 20px);
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      padding-top: clamp(12px, 3vw, 32px);
-      margin-bottom: clamp(18px, 4vw, 32px);
-    }
-
-    .avatar {
-      width: 84px;
-      height: 84px;
-      border-radius: 999px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    h1 {
-      font-size: clamp(22px, 4.5vw, 28px);
-      margin: 0;
-      font-weight: 500;
-      line-height: 1.2;
-    }
-
-    .subtitle {
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: clamp(13px, 3.2vw, 14px);
-    }
-
-    p {
-      margin: 0 0 14px;
-      font-size: clamp(14px, 3.6vw, 16px);
-    }
-
-    .interests {
-      margin-bottom: 18px;
-      color: var(--accent);
-      font-size: clamp(13px, 3.2vw, 14px);
-      word-break: break-word;
-    }
-
-    .thoughts {
-      color: var(--accent);
-      margin: 0 0 14px;
-      font-size: clamp(13px, 3.2vw, 14px);
-      word-break: break-word;
-    }
-
-    .section {
-      margin-top: 24px;
-    }
-
-    .section-title {
-      color: var(--text);
-      margin-bottom: 12px;
-      font-size: clamp(16px, 4vw, 18px);
-      font-weight: 500;
-    }
-
-    .section div {
-      margin-bottom: 10px;
-      font-size: clamp(14px, 3.6vw, 16px);
-      overflow-wrap: anywhere;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      padding: 2px 0;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .label {
-      color: var(--muted);
-      margin-right: 6px;
-    }
-
-    .divider {
-      border: none;
-      height: 1px;
-      background: linear-gradient(
-        to right,
-        transparent,
-        var(--muted),
-        transparent
-      );
-      margin: 28px 0;
-      opacity: 0.5;
-    }
-
-    @media (max-width: 520px) {
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://souilos.github.io/#page",
+        "url": "https://souilos.github.io/",
+        "name": "Louis Marquenet | OpSec expert for crypto companies and HNWI",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://souilos.github.io/#website" },
+        "mainEntity": { "@id": "https://souilos.github.io/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://souilos.github.io/#person",
+        "name": "Louis Marquenet",
+        "url": "https://souilos.github.io/",
+        "image": "https://souilos.github.io/assets/img/louis-marquenet.jpg",
+        "jobTitle": "Head of Research & Audits",
+        "description": "Cybersecurity expert specialized in operational security (OpSec) for crypto companies and high-net-worth individuals. Former Web2 penetration tester, OSCP certified.",
+        "worksFor": { "@id": "https://souilos.github.io/#opsek" },
+        "nationality": { "@type": "Country", "name": "France" },
+        "knowsAbout": ["Operational security", "OpSec", "Cybersecurity", "Penetration testing", "Web application security", "OSINT", "Web3 security", "Blockchain", "Privacy", "Phishing-resistant authentication", "Wallet architecture", "Multisig", "Incident response"],
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "OSCP (OffSec Certified Professional)",
+          "credentialCategory": "certification",
+          "recognizedBy": { "@type": "Organization", "name": "OffSec", "url": "https://www.offsec.com/" }
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/louis-marquenet-389a61112/",
+          "https://x.com/theSouilos",
+          "https://medium.com/@souilos",
+          "https://github.com/souilos"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://souilos.github.io/#opsek",
+        "name": "Opsek",
+        "url": "https://www.opsek.io/en",
+        "description": "Operational security for Web3 organizations and high-net-worth individuals. Accredited assessor for SEAL Certifications.",
+        "sameAs": ["https://x.com/opsek_io", "https://github.com/Opsek", "https://sealcertifications.opsek.io/"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://souilos.github.io/#website",
+        "url": "https://souilos.github.io/",
+        "name": "Louis Marquenet",
+        "inLanguage": ["en", "fr"],
+        "publisher": { "@id": "https://souilos.github.io/#person" }
+      },
+      {
+        "@type": "VideoObject",
+        "name": "The One Click | DeFi Security Summit 2025",
+        "description": "Talk by Louis Marquenet at DeFi Security Summit 2025 in Argentina.",
+        "thumbnailUrl": "https://souilos.github.io/assets/img/yt-defi-security-summit.jpg",
+        "uploadDate": "2025-11-24T05:16:19-08:00",
+        "duration": "PT21M42S",
+        "contentUrl": "https://www.youtube.com/watch?v=_t2VgV9DmTk",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/_t2VgV9DmTk",
+        "inLanguage": "en",
+        "actor": { "@id": "https://souilos.github.io/#person" }
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Le guide pour protéger tes cryptos (même si t’as que 12 €)",
+        "description": "Podcast in French with Cédric Beau and Louis Marquenet on securing crypto assets and your online life.",
+        "thumbnailUrl": "https://souilos.github.io/assets/img/yt-podcast-cedric-beau.jpg",
+        "uploadDate": "2026-10-26T10:57:10-07:00",
+        "duration": "PT1H7M28S",
+        "contentUrl": "https://www.youtube.com/watch?v=AOgofMfmgk4",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/AOgofMfmgk4",
+        "inLanguage": "fr",
+        "actor": { "@id": "https://souilos.github.io/#person" }
       }
-
-      .avatar {
-        width: 72px;
-        height: 72px;
-      }
-    }
-  </style>
+    ]
+  }
+  </script>
 </head>
-
 <body>
-  <div class="container">
-    <header>
-      <div class="avatar">
-        <img src="profile-picture.jpg" alt="Profile picture of Louis Marquenet">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <!-- Profile panel: sticky on desktop, header card on mobile -->
+    <header class="panel">
+      <div class="panel-top">
+        <img class="panel-photo" src="/assets/img/louis-marquenet.jpg" width="88" height="88" alt="Portrait of Louis Marquenet" fetchpriority="high" decoding="async">
+        <div class="tools">
+          <nav class="lang" aria-label="Language">
+            <span aria-current="page" lang="en">EN</span>
+            <a href="/fr/" hreflang="fr" lang="fr">FR<span class="visually-hidden"> (version française)</span></a>
+          </nav>
+        </div>
       </div>
-      <div>
-        <h1>Louis Marquenet</h1>
-        <div class="subtitle">From 🇫🇷 based in 🇦🇷</div>
+
+      <div class="identity">
+        <h1>Louis Marquenet<span class="h1-sub"><span class="visually-hidden">, </span>OpSec for crypto companies and <span class="nw">high-net-worth</span> individuals</span></h1>
+        <p class="role">Head of Research &amp; Audits, Opsek</p>
       </div>
+
+      <ul class="badges">
+        <li>OSCP</li>
+        <li>Ex-Web2 pentester</li>
+        <li>SEAL</li>
+      </ul>
+
+      <div class="panel-desktop">
+        <a class="btn btn-primary" href="https://calendly.com/louis-opsek/chat-with-louis-30min" target="_blank" rel="noopener noreferrer">Book a 30-min call <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <nav class="toc" aria-label="Sections">
+        <ul>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#talks">Talks</a></li>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#opsek">Opsek</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <ul class="panel-contacts panel-desktop">
+        <li><span class="k">Telegram</span><a href="https://t.me/souilos" target="_blank" rel="noopener noreferrer">@souilos</a></li>
+        <li><span class="k">Signal</span><a href="#contact">souilos.35</a></li>
+        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/louis-marquenet-389a61112/" target="_blank" rel="noopener noreferrer">Louis Marquenet</a></li>
+        <li><span class="k">X</span><a href="https://x.com/theSouilos" target="_blank" rel="noopener noreferrer">@theSouilos</a></li>
+      </ul>
     </header>
 
-    <div class="interests">
-      Interests: crypto, blockchain, privacy, security, books.
-    </div>
+    <div class="content">
+      <main id="main">
+        <div class="content-inner">
 
-    <p>
-      I'm Louis. I have worked as a Web2 Pentester before transitioning into Web3 security.
-      My focus is Operational Security for Web3 Organizations and HNWI at
-      <a href="https://opsek.io" target="_blank" rel="noopener">Opsek</a>.
-    </p>
+          <!-- Intro -->
+          <section class="section intro" aria-label="Introduction">
+            <p class="lead">I help crypto companies and high-net-worth individuals protect their digital assets from the attacks that actually happen: phishing, social engineering and compromised devices.</p>
+            <p>Before Web3, I was a penetration tester, paid to break into systems. Today I bring that attacker mindset to operational security audits as Head of Research &amp; Audits at Opsek.</p>
+            <ul class="creds">
+              <li>Helped secure organizations managing billions in assets</li>
+              <li>Protected individuals with $100M+ in assets</li>
+              <li>OSCP certified, Web2 penetration testing background</li>
+              <li>Speaker at EthCC and DeFi Security Summit 2025</li>
+            </ul>
+            <div class="intro-ctas">
+              <a class="btn btn-primary" href="https://calendly.com/louis-opsek/chat-with-louis-30min" target="_blank" rel="noopener noreferrer">Book a 30-min call <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#experience">View my experience</a>
+            </div>
+          </section>
 
-    <p>
-      Web3 is nothing without Web2. The industry is full of scammers using more and more sophisticated attacks.
-      However, 99% of the money stolen is due to human mistakes.
-    </p>
+          <!-- Experience -->
+          <section class="section" id="experience" aria-labelledby="experience-title">
+            <div class="section-head">
+              <p class="eyebrow">Experience</p>
+              <h2 id="experience-title">From breaking into systems to securing digital assets</h2>
+            </div>
+            <p class="exp-intro">Attackers rarely come through the front door. They come through a person, a forgotten account or a trusted tool. I learned that on the offensive side, and it shapes every audit I run.</p>
+            <ol class="roles" reversed>
+              <li class="role-item current">
+                <div class="role-head">
+                  <h3>Head of Research &amp; Audits</h3>
+                  <span class="role-when">Now<!-- TODO: start year --></span>
+                </div>
+                <p class="role-org"><a href="https://www.opsek.io/en" target="_blank" rel="noopener noreferrer">Opsek</a> · Web3 operational security</p>
+                <ul class="scope">
+                  <li>Lead OpSec audits across people, processes and infrastructure for Web3 organizations and high-net-worth individuals.</li>
+                  <li>Lead security research: breakdowns of real attacks, open-source tools and practical guides.</li>
+                  <!-- TODO: scope details (team size, number or type of audits) if you want them public -->
+                </ul>
+                <p class="note-strong">Opsek is an <a href="https://sealcertifications.opsek.io/" target="_blank" rel="noopener noreferrer">accredited assessor for SEAL Certifications</a>, the security standard for Web3 organizations run by the Security Alliance.</p>
+              </li>
+              <li class="role-item">
+                <div class="role-head">
+                  <h3>SEAL (Security Alliance)</h3>
+                  <span class="role-when"><!-- TODO: since when --></span>
+                </div>
+                <p class="role-org"><a href="https://securityalliance.org/" target="_blank" rel="noopener noreferrer">securityalliance.org</a></p>
+                <ul class="scope">
+                  <li>Involved through their frameworks and certifications.</li>
+                </ul>
+              </li>
+              <li class="role-item">
+                <div class="role-head">
+                  <h3>Conference speaker</h3>
+                </div>
+                <p class="role-org">EthCC · DeFi Security Summit</p>
+                <ul class="scope">
+                  <li>DeFi Security Summit 2025, Argentina: <a href="#talks">“The One Click”</a>.</li>
+                  <li>EthCC, Europe’s largest Ethereum conference.</li>
+                </ul>
+              </li>
+              <li class="role-item">
+                <div class="role-head">
+                  <h3>OSCP certification</h3>
+                  <span class="role-when"><!-- TODO: year --></span>
+                </div>
+                <p class="role-org">OffSec</p>
+                <ul class="scope">
+                  <li>Hands-on offensive security certification, earned by compromising machines in a timed practical exam.</li>
+                </ul>
+              </li>
+              <li class="role-item">
+                <div class="role-head">
+                  <h3>Web2 penetration tester</h3>
+                  <span class="role-when">Before Opsek<!-- TODO: years --></span>
+                </div>
+                <!-- TODO: employer(s): <p class="role-org">Company</p> -->
+                <ul class="scope">
+                  <li>Offensive security on web applications and infrastructure: breaking in the way attackers do, then helping teams fix what was found.</li>
+                  <!-- TODO: scope (types of clients, sectors, kinds of engagements) -->
+                </ul>
+              </li>
+            </ol>
+          </section>
 
-    <p class="thoughts">
-      My thoughts: devices will keep being compromised, and humans will still make mistakes with their seed phrases and private keys.
-    </p>
+          <!-- Expertise -->
+          <section class="section" id="expertise" aria-labelledby="expertise-title">
+            <div class="section-head">
+              <p class="eyebrow">Expertise</p>
+              <h2 id="expertise-title">What I work on</h2>
+            </div>
+            <dl class="skills">
+              <div><dt>OpSec audits</dt><dd>People, processes and infrastructure: how an attacker would really reach your assets, and what to fix first.</dd></div>
+              <div><dt>Offensive security &amp; web app pentesting</dt><dd>Years of breaking into web applications and infrastructure. OSCP certified.</dd></div>
+              <div><dt>OSINT &amp; exposure reduction</dt><dd>Mapping what anyone can find about you, your family or your team, then shrinking it.</dd></div>
+              <div><dt>Phishing-resistant 2FA</dt><dd>Hardware security keys (YubiKey) on the accounts that matter, with recovery planned before it is needed.</dd></div>
+              <div><dt>macOS &amp; Windows hardening</dt><dd>Encryption, firewall, updates and safe defaults on every device that touches your assets.</dd></div>
+              <div><dt>Wallet architecture</dt><dd>Hardware wallets, seed splitting, multisig and timelocks, designed around real threats and inheritance.</dd></div>
+              <div><dt>Social engineering defense &amp; training</dt><dd>Teaching teams to recognize the attacks that drain wallets, built on real incidents.</dd></div>
+              <div><dt>Incident response</dt><dd>What to do in the first hours after a compromise, and how to contain the damage.</dd></div>
+            </dl>
+          </section>
 
-    <p>
-      What can we do to improve security across the whole ecosystem, including companies, technical and non-technical individuals?
-      One of the keys is awareness through sharing stories that have happened.
-    </p>
+          <!-- Research & projects -->
+          <section class="section" id="projects" aria-labelledby="projects-title">
+            <div class="section-head">
+              <p class="eyebrow">Research &amp; projects</p>
+              <h2 id="projects-title">Open-source security resources</h2>
+            </div>
+            <ul class="rows">
+              <li>
+                <span class="meta">GitHub · Opsek</span>
+                <h3><a href="https://github.com/Opsek/Yubikeys-cheatsheet" target="_blank" rel="noopener noreferrer">YubiKeys cheatsheet</a></h3>
+                <p>Protect your accounts with phishing-resistant 2FA.</p>
+              </li>
+              <li>
+                <span class="meta">GitHub · Opsek</span>
+                <h3><a href="https://github.com/Opsek/OSs-security" target="_blank" rel="noopener noreferrer">OSs-security</a></h3>
+                <p>Harden macOS and Windows in a few clicks.</p>
+              </li>
+              <li>
+                <span class="meta">PDF · 25 pages · In French · Free</span>
+                <h3><a href="/assets/guide-opsec-opsek-v1_11.pdf" download><span lang="fr">Sécuriser vos cryptos et votre vie en ligne</span><span class="visually-hidden"> (free OpSec guide, PDF, in French)</span></a></h3>
+                <p>A practical guide created with Cédric Beau. Checklists from free habits to advanced protections: disk encryption, firewalls, password managers, YubiKeys, hardware wallets, a seed phrase split across 3 papers, multisig and timelocks on Safe, travel security and incident response.</p>
+              </li>
+            </ul>
+          </section>
 
-    <hr class="divider">
+          <!-- Talks -->
+          <section class="section" id="talks" aria-labelledby="talks-title">
+            <div class="section-head">
+              <p class="eyebrow">Talks &amp; media</p>
+              <h2 id="talks-title">Talks and podcasts</h2>
+              <p>I have also spoken at EthCC; that session was not recorded.</p>
+            </div>
+            <div class="videos">
+              <figure class="video">
+                <a class="facade" href="https://www.youtube.com/watch?v=_t2VgV9DmTk" data-yt="_t2VgV9DmTk" data-title="The One Click, DeFi Security Summit 2025" target="_blank" rel="noopener noreferrer">
+                  <picture>
+                    <source srcset="/assets/img/yt-defi-security-summit.avif" type="image/avif">
+                    <source srcset="/assets/img/yt-defi-security-summit.webp" type="image/webp">
+                    <img src="/assets/img/yt-defi-security-summit.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+                  </picture>
+                  <span class="play">Play · 22 min</span><span class="visually-hidden">: “The One Click”, DeFi Security Summit 2025 (loads YouTube)</span>
+                </a>
+                <figcaption>
+                  <h3>DeFi Security Summit Argentina 2025</h3>
+                  <p>“The One Click”, conference talk.</p>
+                </figcaption>
+              </figure>
+              <figure class="video">
+                <a class="facade" href="https://www.youtube.com/watch?v=AOgofMfmgk4" data-yt="AOgofMfmgk4" data-title="Podcast with Cédric Beau" target="_blank" rel="noopener noreferrer">
+                  <picture>
+                    <source srcset="/assets/img/yt-podcast-cedric-beau.avif" type="image/avif">
+                    <source srcset="/assets/img/yt-podcast-cedric-beau.webp" type="image/webp">
+                    <img src="/assets/img/yt-podcast-cedric-beau.jpg" width="640" height="360" alt="" loading="lazy" decoding="async">
+                  </picture>
+                  <span class="play">Play · 1 h 08</span><span class="visually-hidden">: podcast with Cédric Beau, in French (loads YouTube)</span>
+                </a>
+                <figcaption>
+                  <h3>Podcast with Cédric Beau</h3>
+                  <p>Protecting your crypto and your online life. In French.</p>
+                </figcaption>
+              </figure>
+            </div>
+            <p class="privacy-note">Videos load from youtube-nocookie.com only after you press play.</p>
+          </section>
 
-    <div class="section">
-      <div class="section-title">My links</div>
+          <!-- Writing -->
+          <section class="section" id="writing" aria-labelledby="writing-title">
+            <div class="section-head">
+              <p class="eyebrow">Writing</p>
+              <h2 id="writing-title">Writing on crypto security</h2>
+              <p>Breakdowns of real attacks and practical guides.</p>
+            </div>
+            <div class="posts-cols">
+              <div class="posts-col">
+                <h3>Opsek blog <a href="https://blog.opsek.io/author/louis/" target="_blank" rel="noopener noreferrer">All posts →</a></h3>
+                <ul class="posts">
+                  <li><a href="https://blog.opsek.io/why-a-yubikey-is-not-enough-session-theft-edr-and-mdm/" target="_blank" rel="noopener noreferrer"><span class="t">Why a YubiKey is not enough: Session theft, EDR and MDM</span><time datetime="2026-10-28">Oct 28, 2026</time></a></li>
+                  <li><a href="https://blog.opsek.io/security-alert-eight-certificate-authority-keys-were-cracked-in-seconds-what-you-need-to-know/" target="_blank" rel="noopener noreferrer"><span class="t">Security alert: Eight certificate authority keys were cracked in seconds</span><time datetime="2026-10-21">Oct 21, 2026</time></a></li>
+                  <li><a href="https://blog.opsek.io/the-ledger-cryptobilis-supply-chain-attack-what-the-hidden-implant-means-for-your-seed-phrase/" target="_blank" rel="noopener noreferrer"><span class="t">The Ledger CryptoBilis supply-chain attack: what the hidden implant means for your seed phrase</span><time datetime="2026-10-12">Oct 12, 2026</time></a></li>
+                  <li><a href="https://blog.opsek.io/would-you-pass-this-test-play-our-social-engineering-game/" target="_blank" rel="noopener noreferrer"><span class="t">Would you pass this test? Play our social engineering game</span><time datetime="2026-06-01">Jun 1, 2026</time></a></li>
+                </ul>
+              </div>
+              <div class="posts-col">
+                <h3>Medium <a href="https://medium.com/@souilos" target="_blank" rel="noopener noreferrer">All posts →</a></h3>
+                <ul class="posts">
+                  <li><a href="https://medium.com/@souilos/compilation-ways-you-can-lose-your-cryptos-7bb291fccd70" target="_blank" rel="noopener noreferrer"><span class="t">Compilation: ways you can lose your cryptos</span><time datetime="2026-02-16">Feb 16, 2026</time></a></li>
+                  <li><a href="https://medium.com/@souilos/owning-crypto-puts-your-keys-and-life-at-risk-e41f9ae0b055" target="_blank" rel="noopener noreferrer"><span class="t">Owning crypto puts your keys and life at risk</span><time datetime="2026-01-06">Jan 6, 2026</time></a></li>
+                  <li><a href="https://medium.com/@souilos/x-account-takeover-in-one-click-from-calendly-calendar-fake-link-bf9d1499e0dd" target="_blank" rel="noopener noreferrer"><span class="t">X account takeover in one click from Calendly/Calendar fake link</span><time datetime="2025-02-28">Feb 28, 2025</time></a></li>
+                  <li><a href="https://medium.com/@souilos/web3-operational-security-playbook-for-protocols-d7603bfb71ed" target="_blank" rel="noopener noreferrer"><span class="t">Web3 operational security playbook for protocols</span><time datetime="2025-01-17">Jan 17, 2025</time></a></li>
+                </ul>
+              </div>
+            </div>
+          </section>
 
-      <div>
-        <span class="label">Email</span>
-        <a href="mailto:louis@opsek.io">louis@opsek.io</a>
-      </div>
+          <!-- On X -->
+          <section class="section" id="x" aria-labelledby="x-title">
+            <div class="section-head">
+              <p class="eyebrow">On X</p>
+              <h2 id="x-title">Practical OpSec, posted on X</h2>
+              <p>Short advice and breakdowns of real attacks at <a href="https://x.com/theSouilos" target="_blank" rel="noopener noreferrer">@theSouilos</a>.</p>
+            </div>
+            <div class="quotes">
+              <!-- Static copies of real posts (text verbatim, trailing links dropped). To swap one, see README “Add your tweets”. -->
+              <article class="quote">
+                <p class="quote-meta">@theSouilos · <time datetime="2026-10-24">Oct 24, 2026</time></p>
+                <blockquote cite="https://x.com/theSouilos/status/2113995892147495298">
+                  <p>Everybody rushes to buy YubiKeys after the last attacks. Good, but not enough.</p>
+                  <p>A YubiKey protects the login, not what happens after. Infected laptop? Malware steals your session and the attacker gets in, no key needed.</p>
+                  <p>YubiKey + EDR. Do not be the easy target.</p>
+                </blockquote>
+                <a href="https://x.com/theSouilos/status/2113995892147495298" target="_blank" rel="noopener noreferrer">View on X<span class="visually-hidden"> (Oct 24, 2026)</span> <span class="arrow" aria-hidden="true">→</span></a>
+              </article>
+              <article class="quote">
+                <p class="quote-meta">@theSouilos · <time datetime="2026-11-04">Nov 4, 2026</time></p>
+                <blockquote cite="https://x.com/theSouilos/status/2117958082936332552">
+                  <p>Suspending a Google Workspace user does not log them out.</p>
+                  <p>It blocks new logins. Open sessions keep running: Gmail, Drive, and every app they signed into with Google. If their laptop is compromised, the attacker stays logged in too.</p>
+                  <p>Offboarding or suspected compromise, in this order:</p>
+                  <ol><li>Reset the password</li><li>Reset sign-in cookies</li><li>Remove connected apps and devices</li><li>Suspend</li></ol>
+                  <p>Admin console &gt; Directory &gt; Users &gt; the user &gt; Security.</p>
+                  <p>Suspended is not locked out.</p>
+                </blockquote>
+                <a href="https://x.com/theSouilos/status/2117958082936332552" target="_blank" rel="noopener noreferrer">View on X<span class="visually-hidden"> (Nov 4, 2026)</span> <span class="arrow" aria-hidden="true">→</span></a>
+              </article>
+              <article class="quote">
+                <p class="quote-meta">@theSouilos · <time datetime="2026-10-29">Oct 29, 2026</time></p>
+                <blockquote cite="https://x.com/theSouilos/status/2115929289036349460">
+                  <p>🚨 MORE HACKS ARE COMING. THE “EMERGENCY RECOVERY” SCAMS WILL FOLLOW.</p>
+                  <p>Fake emails, letters, phone calls. People pretending to help you recover your funds when you’re already stressed.</p>
+                  <p>When something urgent happens, don’t rush. Most of the time, doing nothing until you verify what’s going on is the safest move.</p>
+                </blockquote>
+                <a href="https://x.com/theSouilos/status/2115929289036349460" target="_blank" rel="noopener noreferrer">View on X<span class="visually-hidden"> (Oct 29, 2026)</span> <span class="arrow" aria-hidden="true">→</span></a>
+              </article>
+            </div>
+          </section>
 
-      <div>
-        <span class="label">Telegram</span>
-        <a href="https://t.me/souilos" target="_blank" rel="noopener">t.me/souilos</a>
-      </div>
+          <!-- Opsek -->
+          <section class="section" id="opsek" aria-labelledby="opsek-title">
+            <div class="company">
+              <p class="eyebrow">Opsek</p>
+              <h2 id="opsek-title">Audits with Opsek</h2>
+              <p>I lead research and audits at Opsek. We audit Web3 organizations (exchanges, funds, DeFi protocols, crypto companies) and protect high-net-worth individuals, looking at how their people, processes and infrastructure could be attacked, and what to fix first.</p>
+              <p class="small">Detailed service overview shared after an introductory call.</p>
+              <a class="btn btn-ghost" href="https://www.opsek.io/en" target="_blank" rel="noopener noreferrer">Visit opsek.io <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </section>
 
-      <div>
-        <span class="label">X</span>
-        <a href="https://x.com/theSouilos" target="_blank" rel="noopener">@theSouilos</a>
-      </div>
+          <!-- About -->
+          <section class="section" id="about" aria-labelledby="about-title">
+            <div class="section-head">
+              <p class="eyebrow">About</p>
+              <h2 id="about-title">About me</h2>
+            </div>
+            <div class="about-text">
+              <p class="lead">I am Louis: 30, French, and now based in Argentina.</p>
+              <p>I started as a Web2 pentester, paid to break into systems. Today I lead research and audits at Opsek, protecting crypto companies and individuals from the attacks that actually drain wallets: phishing, social engineering and compromised devices.</p>
+              <p>I have travelled a lot on my own and lived in Australia and Mexico. What drives me is simple: making the Web3 ecosystem a safer place.</p>
+            </div>
+          </section>
 
-      <div>
-        <span class="label">Personal blog</span>
-        <a href="https://medium.com/@souilos" target="_blank" rel="noopener">
-          medium.com/@souilos
-        </a>
-      </div>
+          <!-- Reading list -->
+          <section class="section" id="reading" aria-labelledby="reading-title">
+            <div class="section-head">
+              <p class="eyebrow">Reading list</p>
+              <h2 id="reading-title">Books I recommend</h2>
+              <p>Mostly about how to think, work and stay calm under pressure.</p>
+            </div>
+            <div class="index">
+              <div>
+                <h3>Discipline &amp; mindset</h3>
+                <ul>
+                  <li><cite>Can’t Hurt Me</cite><span class="by">David Goggins</span></li>
+                  <li><cite>Make Your Bed</cite><span class="by">William H. McRaven</span></li>
+                  <li><cite>12 Rules for Life</cite><span class="by">Jordan B. Peterson</span></li>
+                  <li><cite>Win Your Inner Battles</cite><span class="by">Darius Foroux</span></li>
+                  <li><cite>The Compound Effect</cite><span class="by">Darren Hardy</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Habits &amp; focus</h3>
+                <ul>
+                  <li><cite>Atomic Habits</cite><span class="by">James Clear</span></li>
+                  <li><cite>The ONE Thing</cite><span class="by">Gary Keller &amp; Jay Papasan</span></li>
+                  <li><cite>Ikigai</cite><span class="by">Héctor García &amp; Francesc Miralles</span></li>
+                  <li><cite>The Psychology of Money</cite><span class="by">Morgan Housel</span></li>
+                  <li><cite>The Power of Your Subconscious Mind</cite><span class="by">Joseph Murphy</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Thinking, strategy &amp; negotiation</h3>
+                <ul>
+                  <li><cite>How to Solve It</cite><span class="by">George Pólya</span></li>
+                  <li><cite>The 5 Elements of Effective Thinking</cite><span class="by">Edward B. Burger &amp; Michael Starbird</span></li>
+                  <li><cite>The Art of War</cite><span class="by">Sun Tzu</span></li>
+                  <li><cite>The 48 Laws of Power</cite><span class="by">Robert Greene</span></li>
+                  <li><cite>Never Split the Difference</cite><span class="by">Chris Voss</span></li>
+                  <li><cite>How to Talk to Anyone</cite><span class="by">Leil Lowndes</span></li>
+                  <li><cite>Purple Cow</cite><span class="by">Seth Godin</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Philosophy &amp; inner calm</h3>
+                <ul>
+                  <li><cite>On the Shortness of Life</cite><span class="by">Seneca</span></li>
+                  <li><cite>The Little Book of Stoicism</cite><span class="by">Jonas Salzgeber</span></li>
+                  <li><cite>The Courage to Be Disliked</cite><span class="by">Ichiro Kishimi &amp; Fumitake Koga</span></li>
+                  <li><cite>The Power of Now</cite><span class="by">Eckhart Tolle</span></li>
+                  <li><cite>The Art of Letting Go</cite><!-- TODO: author (several books share this title) --></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Contact -->
+          <section class="section" id="contact" aria-labelledby="contact-title">
+            <div class="contact-cta">
+              <p class="eyebrow">Contact</p>
+              <h2 id="contact-title">Securing a Web3 organization, or protecting significant personal assets? Let’s talk.</h2>
+              <a class="btn btn-primary" href="https://calendly.com/louis-opsek/chat-with-louis-30min" target="_blank" rel="noopener noreferrer">Book a 30-min call <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+            <h3 class="visually-hidden">Other ways to reach me</h3>
+            <ul class="contacts">
+              <li><span class="k">Telegram</span><span class="v"><a href="https://t.me/souilos" target="_blank" rel="noopener noreferrer">@souilos</a></span></li>
+              <li>
+                <span class="k">Signal</span>
+                <span class="copy-row"><span class="v">souilos.35</span><button type="button" class="copy-btn" data-copy="souilos.35" aria-describedby="copy-status" hidden>Copy</button></span>
+                <span class="hint">Search this username in Signal.</span>
+                <span id="copy-status" class="visually-hidden" role="status"></span>
+              </li>
+              <li><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/louis-marquenet-389a61112/" target="_blank" rel="noopener noreferrer">Louis Marquenet</a></span></li>
+              <li><span class="k">X</span><span class="v"><a href="https://x.com/theSouilos" target="_blank" rel="noopener noreferrer">@theSouilos</a></span></li>
+            </ul>
+            <div class="alerts">
+              <div class="alert" role="note"><p><strong>Beware of impersonators.</strong> I will never contact you first to “recover” or “secure” your funds. Always verify the exact handle.</p></div>
+              <div class="alert" role="note"><p><strong>Hacked or drained right now?</strong> Contact <a href="https://securityalliance.org/sos" target="_blank" rel="noopener noreferrer">SEAL 911</a>, the Security Alliance’s emergency response.</p></div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="content-inner">
+          <p>© 2026 Louis Marquenet</p>
+          <nav aria-label="Footer">
+            <ul>
+              <li><a href="https://www.opsek.io/en" target="_blank" rel="noopener noreferrer">Opsek</a></li>
+              <li><a href="https://securityalliance.org/" target="_blank" rel="noopener noreferrer">SEAL</a></li>
+              <li><a href="https://github.com/Opsek" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="/fr/" hreflang="fr" lang="fr">Version française</a></li>
+            </ul>
+          </nav>
+        </div>
+      </footer>
     </div>
   </div>
+
+  <aside class="cta-bar" aria-label="Book a call">
+    <p>Louis Marquenet<span>OpSec audits · Opsek</span></p>
+    <a class="btn" href="https://calendly.com/louis-opsek/chat-with-louis-30min" target="_blank" rel="noopener noreferrer">Book a 30-min call</a>
+  </aside>
 </body>
 </html>

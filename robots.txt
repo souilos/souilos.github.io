@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://souilos.github.io/sitemap.xml
