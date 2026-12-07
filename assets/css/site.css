@@ -6,10 +6,9 @@
    ========================================================================= */
 
 /* ---------- Fonts (self-hosted, latin subset, OFL) ---------- */
-@font-face { font-family: "Plex Sans"; src: url("/assets/fonts/ibm-plex-sans-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Plex Sans"; src: url("/assets/fonts/ibm-plex-sans-latin-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Source Serif"; src: url("/assets/fonts/source-serif-4-latin-wght.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/assets/fonts/newsreader-latin-wght.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("/assets/fonts/schibsted-grotesk-latin-wght.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/jetbrains-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 /* ---------- Tokens ---------- */
 :root {
@@ -37,16 +36,16 @@
   --panel-btn-hover: #2a48e8;
 
   /* type */
-  --serif: "Source Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --sans: "Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: "Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --fs-xs: 0.75rem;                                        /* 12 */
   --fs-s: 0.875rem;                                        /* 14 */
   --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);      /* 16 → 17 */
   --fs-lead: clamp(1.1875rem, 1.05rem + 0.55vw, 1.4375rem);/* 19 → 23 */
   --fs-h3: clamp(1.1875rem, 1.1rem + 0.3vw, 1.3125rem);    /* 19 → 21 */
-  --fs-h2: clamp(1.75rem, 1.4rem + 1.3vw, 2.375rem);       /* 28 → 38 */
-  --fs-name: clamp(2rem, 1.6rem + 1.6vw, 2.5rem);          /* 32 → 40 */
+  --fs-h2: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem);        /* 30 → 40 */
+  --fs-name: clamp(2.125rem, 1.7rem + 1.7vw, 2.625rem);   /* 34 → 42 */
   --measure: 66ch;
 
   /* spacing: 8px system */
@@ -85,7 +84,7 @@ body {
 }
 img, picture { display: block; max-width: 100%; height: auto; }
 h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 600; line-height: 1.2; text-wrap: balance; letter-spacing: -0.01em; }
-h2 { font-size: var(--fs-h2); font-weight: 560; letter-spacing: -0.018em; }
+h2 { font-size: var(--fs-h2); font-weight: 540; letter-spacing: -0.022em; }
 h3 { font-size: var(--fs-h3); }
 p { margin: 0 0 var(--s2); max-width: var(--measure); text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }

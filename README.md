@@ -9,8 +9,8 @@ fr/index.html            French
 sitemap.xml · robots.txt · favicon.ico
 assets/css/site.css      design tokens at the top, then base → layout → components → sections
 assets/js/site.js        active-section nav, copy button, video facades
-assets/fonts/            Source Serif 4 (variable, 400–600), IBM Plex Sans 400/600, IBM Plex Mono 400;
-                         subset to Latin-1 + typographic punctuation, self-hosted (OFL)
+assets/fonts/            Newsreader (wght 400–600, opsz pinned at 28), Schibsted Grotesk (wght 400–600),
+                         JetBrains Mono 400; subset to Latin-1 + typographic punctuation + →, self-hosted (OFL)
 assets/img/              thumbnails (AVIF/WebP/JPG), OG images, icons
 assets/og/og-card.html   source of the OG images
 assets/guide-opsec-opsek-v1_11.pdf   ← add the guide here
