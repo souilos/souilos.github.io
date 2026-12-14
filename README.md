@@ -9,8 +9,8 @@ fr/index.html            French
 sitemap.xml · robots.txt · favicon.ico
 assets/css/site.css      design tokens at the top, then base → layout → components → sections
 assets/js/site.js        active-section nav, copy button, video facades
-assets/fonts/            Newsreader (wght 400–600, opsz pinned at 28), Schibsted Grotesk (wght 400–600),
-                         JetBrains Mono 400; subset to Latin-1 + typographic punctuation + →, self-hosted (OFL)
+assets/fonts/            Switzer 400/500/700 (ITF Free Font License, via Fontshare; stands in for Neue Montreal),
+                         JetBrains Mono 400 (OFL, Latin subset); all self-hosted
 assets/img/              thumbnails (AVIF/WebP/JPG), OG images, icons
 assets/og/og-card.html   source of the OG images
 assets/guide-opsec-opsek-v1_11.pdf   ← add the guide here
@@ -93,7 +93,7 @@ The pages load `site.css?v=N` and `site.js?v=N`. After changing either file, bum
 
 ## Design tokens
 
-Colors, type scale, spacing (8px system) and radius are CSS custom properties at the top of `site.css`. The content area is white (`--bg`) with a blue accent (`--accent`, `#2f4fe6` light / `#6b8aff` dark, plus `--accent-hover`); the profile panel uses its own `--panel-*` tokens (deep ink blue in both themes). Both accents pass WCAG AA on their backgrounds (6.3:1 and 6.1:1). Dark mode follows the visitor's OS setting through the `prefers-color-scheme: dark` block; there is no manual toggle.
+Colors, type scale, spacing (8px system) and radius are CSS custom properties at the top of `site.css`. The content area is white (`--bg`) with two brand blues: `--title` #003f88 for titles and the panel, `--accent` #0d69d8 for buttons and links (white text 5.2:1). Dark mode keeps light titles, a brighter #5a9cff accent and a deeper navy panel (#002a5c). The panel button is outlined because #0d69d8 on #003f88 is only 1.95:1. Dark mode follows the visitor's OS setting through the `prefers-color-scheme: dark` block; there is no manual toggle.
 
 The accent is reserved for CTAs, links and small markers. Keep the identity distinct from opsek.io (orange/indigo) and from other team members’ sites: no numbered section labels, no stat counters, no contact form.
 
